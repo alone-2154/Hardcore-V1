@@ -65,7 +65,7 @@ public class ChatVote implements ClientModInitializer {
         new Event("هدية XP", true, List.of("xp add %p 30 points"))
     );
 
-    static final int VOTE_TICKS = 10 * 60* 20, WAIT_TICKS = 10 * 20 * 20;
+    static final int VOTE_TICKS = 90 * 20, WAIT_TICKS = 10 * 60 * 20;
     final Random random = new Random();
     final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     final Map<String, Integer> votes = new ConcurrentHashMap<>();
@@ -131,7 +131,7 @@ public class ChatVote implements ClientModInitializer {
         if (unsafe(mc)) { voting = false; timer = 200; status = "التصويت واقف للأمان"; return; }
         status = "";
         if (--timer > 0) {
-            if (voting && timer % 100 == 0) {
+          if (voting && (timer % 100 == 0 || timer == 20)) {
                 if (test) votes.put("test" + timer, 1 + random.nextInt(5));
                 else fetchChat();
             }
