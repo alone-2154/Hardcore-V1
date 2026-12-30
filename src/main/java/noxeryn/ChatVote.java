@@ -65,7 +65,7 @@ public class ChatVote implements ClientModInitializer {
         new Event("هدية XP", true, List.of("xp add %p 30 points"))
     );
 
-    static final int VOTE_TICKS = 30 * 20, WAIT_TICKS = 10 * 60 * 20;
+    static final int VOTE_TICKS = 10 * 60* 20, WAIT_TICKS = 10 * 20 * 20;
     final Random random = new Random();
     final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     final Map<String, Integer> votes = new ConcurrentHashMap<>();
