@@ -221,7 +221,7 @@ public class ChatVote implements ClientModInitializer {
     void draw(GuiGraphicsExtractor g) {
         if (!running) return;
         boolean list = voting && status.isEmpty();
-        int x = 6, y = 6, height = list ? 26 + 5 * 17 : 38;
+        int x = g.guiWidth() - W - 6, y = 6, height = list ? 26 + 5 * 17 : 38;
         if (!error.isEmpty()) height += 12;
 
         // الخلفية وإطار بنفسجي
